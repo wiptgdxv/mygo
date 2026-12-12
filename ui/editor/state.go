@@ -66,6 +66,10 @@ type State struct {
 	ScrollMargin int
 	// NoAutoClose stops closing brackets and quotes as they are typed.
 	NoAutoClose bool
+	// NoExtendCommentsAtEnd makes Enter at the end of a line comment
+	// insert a newline with just the indentation. Splitting a comment
+	// before remaining text still keeps that text commented.
+	NoExtendCommentsAtEnd bool
 	// NoFolding hides the fold markers of the gutter and turns folding
 	// off.
 	NoFolding bool
@@ -91,6 +95,10 @@ type State struct {
 	// text; the wheel, the keys and SetScrollY still scroll it.
 	KeepScrollbars bool
 	NoScrollbars   bool
+	// NoScrollbarCarets draws no marks of the carets on the vertical
+	// scroll bar, keeping its thumb and the marks of changes, matches and
+	// diagnostics.
+	NoScrollbarCarets bool
 	// Scrollbar styles the editor's scroll bars, as a theme's
 	// ScrollbarStyle does: their track and thumb colors, the widths of
 	// their bars and thumbs, their corners and shortest thumb. Its zero
@@ -285,8 +293,9 @@ func (st *State) options() options {
 		wrap: st.SoftWrap, wrapColumn: st.WrapColumn, lineNumbers: st.LineNumbers, whitespace: st.Whitespace,
 		wrapGuides: st.WrapGuides, indentGuides: !st.NoIndentGuides,
 		scrollPastEnd: !st.NoScrollPastEnd && !st.FitContent, scrollMargin: scrollMargin,
-		keepScrollbars: st.KeepScrollbars, hideScrollbars: st.NoScrollbars, scrollbar: st.Scrollbar,
-		autoClose: !st.NoAutoClose, folding: !st.NoFolding, activeLine: !st.NoActiveLine, cursorShape: st.CursorShape, fitContent: st.FitContent,
+		keepScrollbars: st.KeepScrollbars, hideScrollbars: st.NoScrollbars, noScrollbarCarets: st.NoScrollbarCarets, scrollbar: st.Scrollbar,
+		autoClose: !st.NoAutoClose, noCommentAtEnd: st.NoExtendCommentsAtEnd,
+		folding: !st.NoFolding, activeLine: !st.NoActiveLine, cursorShape: st.CursorShape, fitContent: st.FitContent,
 		placeholder: st.Placeholder, label: st.Label, theme: st.Theme, bindings: st.Bindings, multiCursorModifier: st.MultiCursorModifier, gutterMarks: st.GutterMarks,
 		backgrounds: st.LineBackgrounds, textBgs: st.TextBackgrounds, diffBase: st.DiffBase, onCompletion: st.OnCompletion, onHover: st.OnHover, onDefinition: st.OnDefinition,
 		hoverDelay: st.HoverDelay, noPointerHover: st.NoPointerHover,
