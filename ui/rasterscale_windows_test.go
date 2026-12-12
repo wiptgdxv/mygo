@@ -19,8 +19,8 @@ func TestD3DScaledTextGrowsWithScale(t *testing.T) {
 	}
 	defer target.Release()
 	img := image.NewRGBA(image.Rect(0, 0, 200, 200))
-	testScaledTextGrowsWithScale(t, func(t *testing.T, tt *scaleTester) *image.RGBA {
-		if err := target.Draw(&tt.rt.scene); err != nil {
+	testScaledTextGrowsWithScale(t, func(tt *Tester) *image.RGBA {
+		if err := target.Draw(tt.scene()); err != nil {
 			t.Fatal(err)
 		}
 		if err := target.Read(img.Pix, 200, 200); err != nil {
